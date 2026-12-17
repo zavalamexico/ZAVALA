@@ -169,7 +169,7 @@ def layout(*, pre, path, title, desc, body, og_img="assets/og/zavala.jpg", body_
 <link rel="manifest" href="{pre}site.webmanifest">
 <link rel="preload" href="{pre}assets/fonts/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/open-sauce-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pre}assets/css/zavala.css">
+<link rel="stylesheet" href="{pre}assets/css/zavala.css?v={ver('assets/css/zavala.css')}">
 <script>document.documentElement.classList.add("js");addEventListener("pagereveal",function(e){{if(e.viewTransition)document.documentElement.classList.add("vt")}})</script>
 {ld}
 </head>
@@ -181,8 +181,8 @@ def layout(*, pre, path, title, desc, body, og_img="assets/og/zavala.jpg", body_
 </main>
 {footer(pre)}
 {extra_end}
-<script src="{pre}assets/js/vendor/lenis.min.js" defer></script>
-<script src="{pre}assets/js/zavala.js" defer></script>
+<script src="{pre}assets/js/vendor/lenis.min.js?v={ver('assets/js/vendor/lenis.min.js')}" defer></script>
+<script src="{pre}assets/js/zavala.js?v={ver('assets/js/zavala.js')}" defer></script>
 </body>
 </html>
 """
@@ -218,6 +218,13 @@ def header(pre):
     </div>
   </div>
 </dialog>"""
+
+
+def ver(ruta):
+    """Huella corta del archivo: cambia cuando cambia el archivo, así el navegador no usa una copia vieja."""
+    import hashlib
+    with open(os.path.join(ROOT, ruta), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 
 
 NUMEROS = ("Cero Un Dos Tres Cuatro Cinco Seis Siete Ocho Nueve Diez Once Doce Trece Catorce Quince Dieciséis "
