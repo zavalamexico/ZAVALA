@@ -69,7 +69,7 @@ node _fuente/imagenes_sociales.js
 | 14 | Móvil | ✅ Revisado a 390 px, sin scroll lateral. Las animaciones se apagan si el sistema pide "reducir movimiento" |
 | 15 | 404 propia | ✅ `404.html` |
 | 16 | Enlaces rotos | ✅ 0 enlaces internos rotos |
-| 17–18 | Formularios / antispam | ✅ No aplica: el contacto es por WhatsApp, correo e Instagram |
+| 17–18 | Formularios / antispam | ✅ Formulario de novedades (nombre + correo) preparado pero **apagado**: solo aparece si se genera con `FORM_URL`. Tiene campo trampa antispam y casilla de aviso de privacidad. Instrucciones en `_fuente/formulario-google-sheets.md` |
 | 19 | Analítica | ➖ No instalada. Si la quieres, GoatCounter es gratis y no usa cookies |
 | 20 | Un botón principal | ✅ "Escríbenos / La quiero" por WhatsApp en todas las páginas |
 

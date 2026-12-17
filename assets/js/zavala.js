@@ -494,6 +494,27 @@
   });
 
   /* ------------------------------------------------------------------ */
+  /* Formulario de novedades: envía nombre y correo a Google Sheets      */
+  /* ------------------------------------------------------------------ */
+  $$('[data-nl]').forEach(function (form) {
+    var btn = form.querySelector('button[type="submit"]');
+    var msg = form.querySelector('.nl__msg');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var data = new URLSearchParams(new FormData(form));
+      if (data.get('empresa')) { form.reset(); msg.textContent = '¡Gracias! Ya estás en la lista.'; return; }
+      data.append('pagina', location.pathname);
+      btn.disabled = true;
+      msg.textContent = 'Enviando…';
+      fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () { form.reset(); msg.textContent = '¡Gracias! Ya estás en la lista. Te avisaremos de las piezas nuevas.'; })
+        .catch(function () { msg.textContent = 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.'; })
+        .then(function () { btn.disabled = false; });
+    });
+  });
+
+  /* ------------------------------------------------------------------ */
   /* Videos: solo se reproducen cuando están a la vista                  */
   /* ------------------------------------------------------------------ */
   var vids = $$('video[data-autoplay]');

@@ -21,6 +21,11 @@ from datetime import date
 SITE_URL = os.environ.get("SITE_URL", "https://zavalamexico.github.io/ZAVALA").rstrip("/")
 BASE_PATH = (urlparse(SITE_URL).path.rstrip("/") + "/") or "/"
 
+# Formulario de novedades del pie de página (nombre y correo). Pega aquí la URL de la
+# "aplicación web" de Google Apps Script que guarda los contactos en tu hoja de Google
+# Sheets (ver _fuente/formulario-google-sheets.md). Vacío = el formulario no se muestra.
+FORM_URL = os.environ.get("FORM_URL", "").strip()
+
 MARCA = "ZAVALA"
 WHATSAPP = "524495253010"          # 449 525 3010, con lada de México (52)
 TELEFONO_VISIBLE = "449 525 3010"
@@ -215,6 +220,29 @@ def header(pre):
 </dialog>"""
 
 
+def newsletter(pre):
+    """Formulario corto para dejar nombre y correo (se guarda en Google Sheets)."""
+    if not FORM_URL:
+        return ""
+    return f"""  <form class="nl" action="{e(FORM_URL)}" method="post" data-nl>
+    <div class="nl__txt">
+      <p class="ftr__label">Novedades</p>
+      <p class="nl__lead">Déjanos tu nombre y correo y te avisamos cuando haya piezas nuevas o vuelva un diseño.</p>
+    </div>
+    <div class="nl__form">
+      <div class="nl__fields">
+        <label class="nl__f"><span>Nombre</span><input name="nombre" autocomplete="name" required maxlength="100"></label>
+        <label class="nl__f"><span>Correo</span><input type="email" name="correo" autocomplete="email" required maxlength="200"></label>
+        <button class="nl__btn" type="submit">Suscribirme</button>
+      </div>
+      <p class="nl__hp" aria-hidden="true"><label>No llenar este campo <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
+      <label class="nl__ok"><input type="checkbox" name="acepto" value="si" required><span>Acepto el <a href="{pre}privacidad/">aviso de privacidad</a>.</span></label>
+      <p class="nl__msg" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+"""
+
+
 def footer(pre):
     y = date.today().year
     home = pre or "./"
@@ -240,7 +268,7 @@ def footer(pre):
       <p><a class="ftr__mail" href="mailto:{CORREO}">{CORREO}</a></p>
     </div>
   </div>
-  <div class="ftr__bottom">
+{newsletter(pre)}  <div class="ftr__bottom">
     <a href="{pre}privacidad/">Aviso de privacidad</a>
     <a href="{pre}terminos/">Términos y condiciones</a>
     <span>Hecho a mano en Aguascalientes, México</span>
@@ -451,18 +479,35 @@ def legal(slug, title, desc, inner):
     return layout(pre=pre, path=f"{slug}/", title=f"{title} · {MARCA}", desc=desc, body=body, body_cls="is-legal")
 
 
+if FORM_URL:
+    AV_INTRO = "Este sitio no usa cookies y no instala herramientas de analítica ni publicidad."
+    AV_DATOS = ("Tratamos los datos que nos das de dos formas: tu nombre y correo, si los dejas en el formulario de novedades "
+                "del pie de página, y los que nos compartes cuando nos escribes por WhatsApp, correo o Instagram: nombre, "
+                "teléfono o usuario, correo y, si haces un pedido, dirección de envío.")
+    AV_FIN = (" Si te suscribes a las novedades, usamos tu nombre y correo solo para avisarte de piezas nuevas "
+              "o de diseños que vuelven a estar disponibles.")
+    AV_GOOGLE = ("Los contactos del formulario de novedades se guardan en una hoja de cálculo privada de Google "
+                 "(Google Sheets), que solo nosotros consultamos. ")
+    AV_BAJA = (" Los datos del formulario de novedades los guardamos mientras sigas suscrita; puedes darte de baja "
+               "cuando quieras escribiéndonos y los borramos.")
+else:
+    AV_INTRO = "Este sitio no tiene formularios, no usa cookies y no instala herramientas de analítica ni publicidad."
+    AV_DATOS = ("Solo tratamos los datos que tú nos compartes cuando nos escribes por "
+                "WhatsApp, correo o Instagram: nombre, teléfono o usuario, correo y, si haces un pedido, dirección de envío.")
+    AV_FIN = AV_GOOGLE = AV_BAJA = ""
+
 PRIVACIDAD = f"""
 <p class="legal__upd">Última actualización: {date.today().strftime('%d/%m/%Y')}</p>
 <h2>1. Responsable</h2>
 <p>Liliana Romo (Lili Romo Taller de Diseño), quien comercializa la marca {MARCA}, con domicilio en {DIRECCION}, es responsable del tratamiento de tus datos personales. Contacto: <a href="mailto:{CORREO}">{CORREO}</a>.</p>
 <h2>2. Qué datos tratamos</h2>
-<p>Este sitio no tiene formularios, no usa cookies y no instala herramientas de analítica ni publicidad. Solo tratamos los datos que tú nos compartes cuando nos escribes por WhatsApp, correo o Instagram: nombre, teléfono o usuario, correo y, si haces un pedido, dirección de envío.</p>
+<p>{AV_INTRO} {AV_DATOS}</p>
 <h2>3. Para qué los usamos</h2>
-<p>Para responder tus preguntas, confirmar la disponibilidad de una pieza, acordar el pago y hacer el envío. No usamos tus datos para otros fines ni los vendemos.</p>
+<p>Para responder tus preguntas, confirmar la disponibilidad de una pieza, acordar el pago y hacer el envío.{AV_FIN} No usamos tus datos para otros fines ni los vendemos.</p>
 <h2>4. Con quién los compartimos</h2>
-<p>Únicamente con la paquetería que entrega tu pedido y, si pagas con tarjeta, con la plataforma de pago (como PayPal o Mercado Pago). Los pagos se procesan en esas plataformas seguras: {MARCA} no guarda tus datos bancarios ni de tarjeta. WhatsApp, Instagram y el proveedor de correo tienen sus propias políticas de privacidad.</p>
+<p>Únicamente con la paquetería que entrega tu pedido y, si pagas con tarjeta, con la plataforma de pago (como PayPal o Mercado Pago). Los pagos se procesan en esas plataformas seguras: {MARCA} no guarda tus datos bancarios ni de tarjeta. {AV_GOOGLE}WhatsApp, Instagram y el proveedor de correo tienen sus propias políticas de privacidad.</p>
 <h2>5. Cuánto tiempo los guardamos</h2>
-<p>Los conservamos hasta 12 meses después de tu última compra o mensaje. Después los eliminamos, salvo los datos que la ley fiscal nos obligue a guardar por más tiempo.</p>
+<p>Los conservamos hasta 12 meses después de tu última compra o mensaje. Después los eliminamos, salvo los datos que la ley fiscal nos obligue a guardar por más tiempo.{AV_BAJA}</p>
 <h2>6. Tus derechos (ARCO)</h2>
 <p>Puedes pedir el acceso, rectificación, cancelación u oposición al uso de tus datos, así como revocar tu consentimiento, escribiendo a <a href="mailto:{CORREO}">{CORREO}</a>. Te responderemos en un plazo máximo de 20 días hábiles.</p>
 <h2>7. Alojamiento del sitio</h2>
