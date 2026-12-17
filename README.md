@@ -59,7 +59,7 @@ node _fuente/imagenes_sociales.js
 | 2 | Términos y condiciones | ✅ En `/terminos/`, enlazados en el pie, con envíos, cambios y pagos de la tienda anterior. Conviene que los revise un abogado |
 | 3 | Secretos fuera del front | ✅ No hay claves ni contraseñas |
 | 4 | HTTPS forzado | ⏳ Activar "Enforce HTTPS" en GitHub Pages |
-| 5 | Aviso de cookies | ✅ No hace falta: el sitio no usa cookies ni carga servicios de terceros (fuentes alojadas en el propio sitio) |
+| 5 | Aviso de cookies | ✅ No hace falta: el sitio no usa cookies. El único servicio externo es Umami (estadísticas sin cookies); las fuentes están en el propio sitio |
 | 6 | Títulos y descripciones | ✅ Únicos en cada página |
 | 7 | Imagen al compartir | ✅ Una imagen Open Graph por página (`assets/og/`) |
 | 8 | Favicon | ✅ ICO, SVG, Apple y 192/512 |
@@ -72,7 +72,7 @@ node _fuente/imagenes_sociales.js
 | 15 | 404 propia | ✅ `404.html` |
 | 16 | Enlaces rotos | ✅ 0 enlaces internos rotos |
 | 17–18 | Formularios / antispam | ✅ Formulario de novedades (nombre + correo) en el pie de página, conectado a una hoja privada de Google Sheets por Apps Script (`FORM_URL` en `_fuente/build.py`). Campo trampa antispam, validación en el script y casilla de aviso de privacidad. Para apagarlo: `FORM_URL=""`. Instrucciones en `_fuente/formulario-google-sheets.md` |
-| 19 | Analítica | ➖ No instalada. Si la quieres, GoatCounter es gratis y no usa cookies |
+| 19 | Analítica | ✅ Umami Cloud (anónima, sin cookies): visitas, de dónde llegan, país/ciudad aproximados, dispositivo y eventos «La quiero», «WhatsApp flotante» y «Suscripción a novedades». `UMAMI_ID` en `_fuente/build.py`; solo cuenta en el dominio publicado. Mencionada en el aviso de privacidad |
 | 20 | Un botón principal | ✅ "Escríbenos / La quiero" por WhatsApp en todas las páginas |
 
 ## Créditos

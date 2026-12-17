@@ -517,7 +517,10 @@
       btn.disabled = true;
       msg.textContent = 'Enviando…';
       fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
-        .then(function () { form.reset(); msg.textContent = '¡Gracias! Ya estás en la lista. Te avisaremos de las piezas nuevas.'; })
+        .then(function () {
+          form.reset(); msg.textContent = '¡Gracias! Ya estás en la lista. Te avisaremos de las piezas nuevas.';
+          if (window.umami && umami.track) umami.track('Suscripción a novedades'); // solo cuenta, sin datos
+        })
         .catch(function () { msg.textContent = 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.'; })
         .then(function () { btn.disabled = false; });
     });

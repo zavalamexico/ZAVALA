@@ -16,6 +16,8 @@ con GitHub Pages en https://zavalamexico.github.io/ZAVALA/. Todo el contenido es
   scroll-driven animations donde existen y JS como respaldo. Respeta `prefers-reduced-motion`.
 - Formulario de novedades del pie: envía a un Apps Script de Google Sheets de la dueña
   (`FORM_URL` en `build.py`). Instrucciones en `_fuente/formulario-google-sheets.md`.
+- Estadísticas: Umami Cloud de la dueña (`UMAMI_ID` en `build.py`), sin cookies, solo en el dominio publicado.
+  Si agregas otro servicio externo o cambia lo que se mide, actualiza el aviso de privacidad.
 
 ## Reglas de la dueña
 

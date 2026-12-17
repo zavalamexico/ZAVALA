@@ -24,6 +24,8 @@ BASE_PATH = (urlparse(SITE_URL).path.rstrip("/") + "/") or "/"
 # Formulario de novedades del pie de página (nombre y correo). Pega aquí la URL de la
 # "aplicación web" de Google Apps Script que guarda los contactos en tu hoja de Google
 # Sheets (ver _fuente/formulario-google-sheets.md). Vacío = el formulario no se muestra.
+# Estadísticas anónimas de visitas (Umami Cloud, sin cookies). Vacío = sin estadísticas.
+UMAMI_ID = os.environ.get("UMAMI_ID", "9cd51d59-07d0-4a99-a039-8e843806f200").strip()
 FORM_URL = os.environ.get("FORM_URL", "https://script.google.com/macros/s/AKfycbwFi_BEhsAKt86odykvEt5GuMGCnXfXK5ai7oXYndTAdMMlBIz8RtVuDdm64m8SuMkG/exec").strip()
 
 MARCA = "ZAVALA"
@@ -169,7 +171,7 @@ def layout(*, pre, path, title, desc, body, og_img="assets/og/zavala.jpg", body_
 <link rel="manifest" href="{pre}site.webmanifest">
 <link rel="preload" href="{pre}assets/fonts/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/open-sauce-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pre}assets/css/zavala.css?v={ver('assets/css/zavala.css')}">
+<link rel="stylesheet" href="{pre}assets/css/zavala.css?v={ver('assets/css/zavala.css')}">{umami()}
 <script>document.documentElement.classList.add("js");addEventListener("pagereveal",function(e){{if(e.viewTransition)document.documentElement.classList.add("vt")}})</script>
 {ld}
 </head>
@@ -218,6 +220,22 @@ def header(pre):
     </div>
   </div>
 </dialog>"""
+
+
+def umami():
+    """Script de estadísticas; solo cuenta visitas en el dominio publicado (no en pruebas locales)."""
+    if not UMAMI_ID:
+        return ""
+    from urllib.parse import urlparse
+    return (f'\n<script defer src="https://cloud.umami.is/script.js" data-website-id="{e(UMAMI_ID)}" '
+            f'data-domains="{urlparse(SITE_URL).hostname}"></script>')
+
+
+def evento(nombre, pieza=""):
+    """Atributos para contar un clic como evento en Umami (sin datos personales)."""
+    if not UMAMI_ID:
+        return ""
+    return f' data-umami-event="{e(nombre)}"' + (f' data-umami-event-pieza="{e(pieza)}"' if pieza else "")
 
 
 def ver(ruta):
@@ -443,7 +461,7 @@ def pieza(idx):
 
   <section class="pi wrap" aria-label="Sobre la pieza">
     <span class="rhombus" aria-hidden="true"></span>
-    <p class="pi__cta reveal"><a class="cta" href="{wa(msg)}" target="_blank" rel="noopener">{ICON_WA}<span>La quiero · Preguntar por WhatsApp</span></a></p>
+    <p class="pi__cta reveal"><a class="cta" href="{wa(msg)}" target="_blank" rel="noopener"{evento('La quiero', nombre)}>{ICON_WA}<span>La quiero · Preguntar por WhatsApp</span></a></p>
     <p class="pi__lead" data-reveal="lines">{e(p['lead'])}</p>
     <p class="pi__text" data-reveal="lines">{e(p['texto'])}</p>
     <p class="pi__after" data-reveal="lines"><strong>Stock limitado:</strong> hecha a mano con retazos textiles. Pregúntanos por WhatsApp si está disponible.</p>
@@ -472,7 +490,7 @@ def pieza(idx):
   </section>
 </article>
 """
-    fab = (f'<a class="fab" href="{wa(msg)}" target="_blank" rel="noopener" data-fab>{ICON_WA}'
+    fab = (f'<a class="fab" href="{wa(msg)}" target="_blank" rel="noopener" data-fab{evento("WhatsApp flotante", nombre)}>{ICON_WA}'
            f'<span>Preguntar por {e(nombre)}</span></a>')
     ld = {"@context": "https://schema.org", "@type": "Product", "name": nombre, "description": p["lead"],
           "image": [SITE_URL + "/" + IMGS[f"{slug}/{i}"][-1]["src"] for i in range(len(p["fotos"]))],
@@ -496,7 +514,7 @@ def legal(slug, title, desc, inner):
 
 
 if FORM_URL:
-    AV_INTRO = "Este sitio no usa cookies y no instala herramientas de analítica ni publicidad."
+    AV_INTRO = "Este sitio no usa cookies ni muestra publicidad." if UMAMI_ID else "Este sitio no usa cookies y no instala herramientas de analítica ni publicidad."
     AV_DATOS = ("Tratamos los datos que nos das de dos formas: tu nombre y correo, si los dejas en el formulario de novedades "
                 "del pie de página, y los que nos compartes cuando nos escribes por WhatsApp, correo o Instagram: nombre, "
                 "teléfono o usuario, correo y, si haces un pedido, dirección de envío.")
@@ -507,21 +525,28 @@ if FORM_URL:
     AV_BAJA = (" Los datos del formulario de novedades los guardamos mientras sigas suscrita; puedes darte de baja "
                "cuando quieras escribiéndonos y los borramos.")
 else:
-    AV_INTRO = "Este sitio no tiene formularios, no usa cookies y no instala herramientas de analítica ni publicidad."
+    AV_INTRO = ("Este sitio no tiene formularios, no usa cookies ni muestra publicidad." if UMAMI_ID else
+                "Este sitio no tiene formularios, no usa cookies y no instala herramientas de analítica ni publicidad.")
     AV_DATOS = ("Solo tratamos los datos que tú nos compartes cuando nos escribes por "
                 "WhatsApp, correo o Instagram: nombre, teléfono o usuario, correo y, si haces un pedido, dirección de envío.")
     AV_FIN = AV_GOOGLE = AV_BAJA = ""
+
+AV_STATS = ("<p>Para saber cuántas personas visitan el sitio, contamos las visitas de forma anónima con Umami: "
+            "la página que ves, el sitio del que llegas (por ejemplo, Instagram), tu país y ciudad aproximados, "
+            "el tipo de dispositivo y navegador, y si tocas el botón de WhatsApp de una pieza. Umami no usa cookies, "
+            "no guarda tu dirección IP y no nos dice quién eres.</p>") if UMAMI_ID else ""
+AV_UMAMI = "Las estadísticas anónimas de visitas se procesan en Umami (umami.is). " if UMAMI_ID else ""
 
 PRIVACIDAD = f"""
 <p class="legal__upd">Última actualización: {date.today().strftime('%d/%m/%Y')}</p>
 <h2>1. Responsable</h2>
 <p>Liliana Romo (Lili Romo Taller de Diseño), quien comercializa la marca {MARCA}, con domicilio en {DIRECCION}, es responsable del tratamiento de tus datos personales. Contacto: <a href="mailto:{CORREO}">{CORREO}</a>.</p>
 <h2>2. Qué datos tratamos</h2>
-<p>{AV_INTRO} {AV_DATOS}</p>
+<p>{AV_INTRO} {AV_DATOS}</p>{AV_STATS}
 <h2>3. Para qué los usamos</h2>
 <p>Para responder tus preguntas, confirmar la disponibilidad de una pieza, acordar el pago y hacer el envío.{AV_FIN} No usamos tus datos para otros fines ni los vendemos.</p>
 <h2>4. Con quién los compartimos</h2>
-<p>Únicamente con la paquetería que entrega tu pedido y, si pagas con tarjeta, con la plataforma de pago (como PayPal o Mercado Pago). Los pagos se procesan en esas plataformas seguras: {MARCA} no guarda tus datos bancarios ni de tarjeta. {AV_GOOGLE}WhatsApp, Instagram y el proveedor de correo tienen sus propias políticas de privacidad.</p>
+<p>Únicamente con la paquetería que entrega tu pedido y, si pagas con tarjeta, con la plataforma de pago (como PayPal o Mercado Pago). Los pagos se procesan en esas plataformas seguras: {MARCA} no guarda tus datos bancarios ni de tarjeta. {AV_GOOGLE}{AV_UMAMI}WhatsApp, Instagram y el proveedor de correo tienen sus propias políticas de privacidad.</p>
 <h2>5. Cuánto tiempo los guardamos</h2>
 <p>Los conservamos hasta 12 meses después de tu última compra o mensaje. Después los eliminamos, salvo los datos que la ley fiscal nos obligue a guardar por más tiempo.{AV_BAJA}</p>
 <h2>6. Tus derechos (ARCO)</h2>
