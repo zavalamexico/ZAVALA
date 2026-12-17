@@ -1,0 +1,506 @@
+{
+ "noche-de-pavo-reales/0": [
+  {
+   "src": "assets/img/piezas/noche-de-pavo-reales-1-640.webp",
+   "w": 640,
+   "h": 675
+  },
+  {
+   "src": "assets/img/piezas/noche-de-pavo-reales-1-1280.webp",
+   "w": 1280,
+   "h": 1351
+  }
+ ],
+ "noche-de-pavo-reales/1": [
+  {
+   "src": "assets/img/piezas/noche-de-pavo-reales-2-640.webp",
+   "w": 640,
+   "h": 675
+  },
+  {
+   "src": "assets/img/piezas/noche-de-pavo-reales-2-1280.webp",
+   "w": 1280,
+   "h": 1351
+  }
+ ],
+ "cordelia/0": [
+  {
+   "src": "assets/img/piezas/cordelia-1-640.webp",
+   "w": 640,
+   "h": 857
+  },
+  {
+   "src": "assets/img/piezas/cordelia-1-1280.webp",
+   "w": 1280,
+   "h": 1715
+  }
+ ],
+ "cordelia/1": [
+  {
+   "src": "assets/img/piezas/cordelia-2-640.webp",
+   "w": 640,
+   "h": 675
+  },
+  {
+   "src": "assets/img/piezas/cordelia-2-1280.webp",
+   "w": 1280,
+   "h": 1351
+  }
+ ],
+ "picazzaro/0": [
+  {
+   "src": "assets/img/piezas/picazzaro-1-640.webp",
+   "w": 640,
+   "h": 857
+  },
+  {
+   "src": "assets/img/piezas/picazzaro-1-1280.webp",
+   "w": 1280,
+   "h": 1715
+  }
+ ],
+ "picazzaro/1": [
+  {
+   "src": "assets/img/piezas/picazzaro-2-640.webp",
+   "w": 640,
+   "h": 675
+  },
+  {
+   "src": "assets/img/piezas/picazzaro-2-1280.webp",
+   "w": 1280,
+   "h": 1351
+  }
+ ],
+ "clementina/0": [
+  {
+   "src": "assets/img/piezas/clementina-1-640.webp",
+   "w": 640,
+   "h": 857
+  },
+  {
+   "src": "assets/img/piezas/clementina-1-1280.webp",
+   "w": 1280,
+   "h": 1715
+  }
+ ],
+ "clementina/1": [
+  {
+   "src": "assets/img/piezas/clementina-2-640.webp",
+   "w": 640,
+   "h": 857
+  },
+  {
+   "src": "assets/img/piezas/clementina-2-1280.webp",
+   "w": 1280,
+   "h": 1715
+  }
+ ],
+ "golden-fly/0": [
+  {
+   "src": "assets/img/piezas/golden-fly-1-640.webp",
+   "w": 640,
+   "h": 857
+  },
+  {
+   "src": "assets/img/piezas/golden-fly-1-1280.webp",
+   "w": 1280,
+   "h": 1715
+  }
+ ],
+ "golden-fly/1": [
+  {
+   "src": "assets/img/piezas/golden-fly-2-640.webp",
+   "w": 640,
+   "h": 675
+  },
+  {
+   "src": "assets/img/piezas/golden-fly-2-1280.webp",
+   "w": 1280,
+   "h": 1351
+  }
+ ],
+ "avispilla/0": [
+  {
+   "src": "assets/img/piezas/avispilla-1-640.webp",
+   "w": 640,
+   "h": 857
+  },
+  {
+   "src": "assets/img/piezas/avispilla-1-1280.webp",
+   "w": 1280,
+   "h": 1715
+  }
+ ],
+ "avispilla/1": [
+  {
+   "src": "assets/img/piezas/avispilla-2-640.webp",
+   "w": 640,
+   "h": 857
+  },
+  {
+   "src": "assets/img/piezas/avispilla-2-1280.webp",
+   "w": 1280,
+   "h": 1715
+  }
+ ],
+ "avispilla/2": [
+  {
+   "src": "assets/img/piezas/avispilla-3-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/avispilla-3-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "escarabajo/0": [
+  {
+   "src": "assets/img/piezas/escarabajo-1-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/escarabajo-1-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "escarabajo/1": [
+  {
+   "src": "assets/img/piezas/escarabajo-2-640.webp",
+   "w": 640,
+   "h": 676
+  },
+  {
+   "src": "assets/img/piezas/escarabajo-2-1280.webp",
+   "w": 1280,
+   "h": 1352
+  }
+ ],
+ "te-amo-mucho/0": [
+  {
+   "src": "assets/img/piezas/te-amo-mucho-1-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/te-amo-mucho-1-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "te-amo-mucho/1": [
+  {
+   "src": "assets/img/piezas/te-amo-mucho-2-640.webp",
+   "w": 640,
+   "h": 676
+  },
+  {
+   "src": "assets/img/piezas/te-amo-mucho-2-1280.webp",
+   "w": 1280,
+   "h": 1352
+  }
+ ],
+ "te-amo-mucho/2": [
+  {
+   "src": "assets/img/piezas/te-amo-mucho-3-640.webp",
+   "w": 640,
+   "h": 478
+  },
+  {
+   "src": "assets/img/piezas/te-amo-mucho-3-1280.webp",
+   "w": 1280,
+   "h": 956
+  }
+ ],
+ "colibri/0": [
+  {
+   "src": "assets/img/piezas/colibri-1-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/colibri-1-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "colibri/1": [
+  {
+   "src": "assets/img/piezas/colibri-2-640.webp",
+   "w": 640,
+   "h": 676
+  },
+  {
+   "src": "assets/img/piezas/colibri-2-1280.webp",
+   "w": 1280,
+   "h": 1352
+  }
+ ],
+ "chile-y-chole/0": [
+  {
+   "src": "assets/img/piezas/chile-y-chole-1-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/chile-y-chole-1-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "chile-y-chole/1": [
+  {
+   "src": "assets/img/piezas/chile-y-chole-2-640.webp",
+   "w": 640,
+   "h": 676
+  },
+  {
+   "src": "assets/img/piezas/chile-y-chole-2-1280.webp",
+   "w": 1280,
+   "h": 1352
+  }
+ ],
+ "chile-y-chole/2": [
+  {
+   "src": "assets/img/piezas/chile-y-chole-3-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/chile-y-chole-3-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "todas-las-hojas-son-del-viento/0": [
+  {
+   "src": "assets/img/piezas/todas-las-hojas-son-del-viento-1-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/todas-las-hojas-son-del-viento-1-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "todas-las-hojas-son-del-viento/1": [
+  {
+   "src": "assets/img/piezas/todas-las-hojas-son-del-viento-2-640.webp",
+   "w": 640,
+   "h": 675
+  },
+  {
+   "src": "assets/img/piezas/todas-las-hojas-son-del-viento-2-1280.webp",
+   "w": 1280,
+   "h": 1351
+  }
+ ],
+ "pavoreal/0": [
+  {
+   "src": "assets/img/piezas/pavoreal-1-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/pavoreal-1-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "pavoreal/1": [
+  {
+   "src": "assets/img/piezas/pavoreal-2-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/pavoreal-2-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "pavoreal/2": [
+  {
+   "src": "assets/img/piezas/pavoreal-3-640.webp",
+   "w": 640,
+   "h": 954
+  },
+  {
+   "src": "assets/img/piezas/pavoreal-3-1280.webp",
+   "w": 1280,
+   "h": 1908
+  }
+ ],
+ "marca/retrato": [
+  {
+   "src": "assets/img/marca/retrato-640.webp",
+   "w": 640,
+   "h": 853
+  },
+  {
+   "src": "assets/img/marca/retrato-1170.webp",
+   "w": 1170,
+   "h": 1560
+  }
+ ],
+ "marca/ojos": [
+  {
+   "src": "assets/img/marca/ojos-1200.webp",
+   "w": 1200,
+   "h": 367
+  },
+  {
+   "src": "assets/img/marca/ojos-2400.webp",
+   "w": 2400,
+   "h": 735
+  }
+ ],
+ "noche-de-pavo-reales/recorte": [
+  {
+   "src": "assets/img/recortes/noche-de-pavo-reales-403.webp",
+   "w": 403,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/noche-de-pavo-reales-601.webp",
+   "w": 601,
+   "h": 1342
+  }
+ ],
+ "cordelia/recorte": [
+  {
+   "src": "assets/img/recortes/cordelia-505.webp",
+   "w": 505,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/cordelia-897.webp",
+   "w": 897,
+   "h": 1600
+  }
+ ],
+ "picazzaro/recorte": [
+  {
+   "src": "assets/img/recortes/picazzaro-412.webp",
+   "w": 412,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/picazzaro-693.webp",
+   "w": 693,
+   "h": 1514
+  }
+ ],
+ "clementina/recorte": [
+  {
+   "src": "assets/img/recortes/clementina-544.webp",
+   "w": 544,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/clementina-918.webp",
+   "w": 918,
+   "h": 1518
+  }
+ ],
+ "golden-fly/recorte": [
+  {
+   "src": "assets/img/recortes/golden-fly-356.webp",
+   "w": 356,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/golden-fly-633.webp",
+   "w": 633,
+   "h": 1600
+  }
+ ],
+ "avispilla/recorte": [
+  {
+   "src": "assets/img/recortes/avispilla-357.webp",
+   "w": 357,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/avispilla-635.webp",
+   "w": 635,
+   "h": 1600
+  }
+ ],
+ "escarabajo/recorte": [
+  {
+   "src": "assets/img/recortes/escarabajo-328.webp",
+   "w": 328,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/escarabajo-582.webp",
+   "w": 582,
+   "h": 1600
+  }
+ ],
+ "te-amo-mucho/recorte": [
+  {
+   "src": "assets/img/recortes/te-amo-mucho-465.webp",
+   "w": 465,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/te-amo-mucho-827.webp",
+   "w": 827,
+   "h": 1600
+  }
+ ],
+ "colibri/recorte": [
+  {
+   "src": "assets/img/recortes/colibri-472.webp",
+   "w": 472,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/colibri-839.webp",
+   "w": 839,
+   "h": 1600
+  }
+ ],
+ "chile-y-chole/recorte": [
+  {
+   "src": "assets/img/recortes/chile-y-chole-510.webp",
+   "w": 510,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/chile-y-chole-907.webp",
+   "w": 907,
+   "h": 1600
+  }
+ ],
+ "todas-las-hojas-son-del-viento/recorte": [
+  {
+   "src": "assets/img/recortes/todas-las-hojas-son-del-viento-650.webp",
+   "w": 650,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/todas-las-hojas-son-del-viento-993.webp",
+   "w": 993,
+   "h": 1375
+  }
+ ],
+ "pavoreal/recorte": [
+  {
+   "src": "assets/img/recortes/pavoreal-301.webp",
+   "w": 301,
+   "h": 900
+  },
+  {
+   "src": "assets/img/recortes/pavoreal-536.webp",
+   "w": 536,
+   "h": 1600
+  }
+ ]
+}

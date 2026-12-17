@@ -1,0 +1,338 @@
+[
+ {
+  "slug": "noche-de-pavo-reales",
+  "nombre": "Noche de Pavo Reales",
+  "paleta": [
+   "#120a0c",
+   "#4e3a4e",
+   "#772f74"
+  ],
+  "lead": "Un jardín nocturno bordado sobre terciopelo: plumas de pavo real, flores en tonos vino y un fleco de borlas lilas que se mueve con cada paso.",
+  "texto": "Retazos de terciopelo y apliques bordados se encuentran en una sola pieza. Las plumas de pavo real asoman entre flores y hojas, como si la noche se hubiera quedado dormida en la tela. Cadena dorada para llevarla cruzada o al hombro.",
+  "detalles": [
+   "Terciopelo con apliques bordados",
+   "Fleco de borlas lilas",
+   "Cadena dorada"
+  ],
+  "fotos": [
+   {
+    "src": "P:img-013.jpg",
+    "alt": "Bolsa Noche de Pavo Reales colgada de su cadena dorada, con fleco de borlas lilas"
+   },
+   {
+    "src": "P:img-014.jpg",
+    "alt": "Detalle del bordado de plumas de pavo real y las borlas lilas sobre piel color miel"
+   }
+  ]
+ },
+ {
+  "slug": "cordelia",
+  "nombre": "Cordelia",
+  "paleta": [
+   "#d8bba5",
+   "#a00f14",
+   "#7c0a0e"
+  ],
+  "lead": "Terciopelo rosa viejo con un damasco bordado en rojos y azules, enmarcado por un fleco de cuentas que brilla como rocío.",
+  "texto": "Cordelia es redonda, suave y luminosa. El bordado barroco ocupa toda la cara de la bolsa y el borde termina en cuentas de cristal rosa y verde agua. Se lleva colgada de una cadena delgada en tono oro rosa.",
+  "detalles": [
+   "Terciopelo con bordado tipo damasco",
+   "Fleco de cuentas de cristal",
+   "Cadena en tono oro rosa"
+  ],
+  "fotos": [
+   {
+    "src": "N:cordelia.webp",
+    "alt": "Bolsa Cordelia redonda de terciopelo rosa con bordado rojo y azul y fleco de cuentas"
+   },
+   {
+    "src": "P:img-017.jpg",
+    "alt": "Detalle del bordado de Cordelia y su fleco de cuentas rosas y transparentes"
+   }
+  ]
+ },
+ {
+  "slug": "picazzaro",
+  "nombre": "Picazzaro",
+  "paleta": [
+   "#22222b",
+   "#352930",
+   "#7b6148"
+  ],
+  "acento": "#4b5262",
+  "lead": "Un rostro hecho de ojos, cristales y metal sobre mezclilla negra. Arte para llevar puesto.",
+  "texto": "Tres ojos bordados con pestañas de cuentas, una nariz de pedrería, labios rojos y un pequeño monóculo con cadena. Picazzaro juega con el retrato y lo convierte en bolsa, con fleco negro a los costados y asa de la misma tela.",
+  "detalles": [
+   "Base de mezclilla deslavada",
+   "Apliques bordados con pedrería",
+   "Fleco negro lateral"
+  ],
+  "fotos": [
+   {
+    "src": "U:19.webp",
+    "alt": "Bolsa Picazzaro de mezclilla negra con un rostro hecho de ojos bordados, pedrería y labios rojos"
+   },
+   {
+    "src": "P:img-021.jpg",
+    "alt": "Detalle de los ojos bordados y el fleco negro de la bolsa Picazzaro"
+   }
+  ]
+ },
+ {
+  "slug": "clementina",
+  "nombre": "Clementina",
+  "paleta": [
+   "#8c0826",
+   "#9a6970",
+   "#8fa592"
+  ],
+  "lead": "Brocados carmín y oro, terciopelo verde agua, animal print y una rosa de satín. Un collage de telas que no deberían convivir y conviven perfecto.",
+  "texto": "Clementina reúne retazos de tapicería con historia: brocado rojo y dorado a los lados, una franja central de terciopelo con hojas aplicadas, galón de borlas y una rosa de satín. El contorno remata en un tejido trenzado con cuentas de colores.",
+  "detalles": [
+   "Collage de brocados y terciopelos",
+   "Rosa de satín y galón de borlas",
+   "Contorno trenzado con cuentas"
+  ],
+  "fotos": [
+   {
+    "src": "U:18.webp",
+    "alt": "Bolsa Clementina redonda de brocado rojo y dorado con franja central de terciopelo verde y una rosa roja"
+   },
+   {
+    "src": "U:17.webp",
+    "alt": "Detalle de Clementina: rosa de satín, hojas de terciopelo y borlas color cobre"
+   }
+  ]
+ },
+ {
+  "slug": "golden-fly",
+  "nombre": "Golden Fly",
+  "paleta": [
+   "#2f3d3b",
+   "#d9a653",
+   "#901720"
+  ],
+  "acento": "#245c47",
+  "lead": "Un escarabajo coronado, bordado a mano en hilo dorado y cristales, sobre terciopelo verde bosque.",
+  "texto": "Golden Fly abre las alas al centro de un terciopelo verde profundo. El insecto lleva corona, cristales ámbar y un contorno de cuentas. Abajo, un fleco largo de borlas color cereza; arriba, cadena plateada.",
+  "detalles": [
+   "Terciopelo verde",
+   "Bordado a mano con cuentas y cristales",
+   "Fleco de borlas cereza"
+  ],
+  "video": "0233a305",
+  "fotos": [
+   {
+    "src": "U:15.webp",
+    "alt": "Bolsa Golden Fly de terciopelo verde con un escarabajo dorado bordado y fleco de borlas rojas"
+   },
+   {
+    "src": "P:img-029.jpg",
+    "alt": "Detalle del escarabajo coronado con cristales ámbar de Golden Fly"
+   }
+  ]
+ },
+ {
+  "slug": "avispilla",
+  "nombre": "Avispilla",
+  "paleta": [
+   "#a97a68",
+   "#0d0c13",
+   "#94aa97"
+  ],
+  "acento": "#5d7a62",
+  "lead": "Una avispa de terciopelo cobre con alas de hilo metálico, perlas y un cristal al centro, sobre terciopelo negro.",
+  "texto": "Las alas de Avispilla están dibujadas con hilo metálico en espiral y salpicadas de cristales rojos. El cuerpo es de terciopelo cobre con una línea de perlas. El borde superior lleva pedrería y el inferior un fleco de borlas verde salvia.",
+  "detalles": [
+   "Terciopelo negro",
+   "Bordado con hilo metálico, perlas y cristales",
+   "Fleco de borlas verde salvia"
+  ],
+  "video": "1131945a",
+  "fotos": [
+   {
+    "src": "U:14.webp",
+    "alt": "Bolsa Avispilla de terciopelo negro con una avispa bordada en cobre y fleco verde salvia"
+   },
+   {
+    "src": "U:13.webp",
+    "alt": "Detalle de la avispa bordada con hilo metálico, perlas y un cristal central"
+   },
+   {
+    "src": "U:9.webp",
+    "alt": "Avispilla sobre tela clara, con sus borlas verdes extendidas"
+   }
+  ]
+ },
+ {
+  "slug": "escarabajo",
+  "nombre": "Escarabajo",
+  "paleta": [
+   "#b87a3c",
+   "#1a2f57",
+   "#0a0912"
+  ],
+  "acento": "#24427a",
+  "lead": "Un escarabajo de cuernos dorados con un ojo al centro, bordado sobre terciopelo negro y rematado con borlas azul marino.",
+  "texto": "Escarabajo es protector y un poco místico: un ojo de cristal verde en la cabeza, un corazón ámbar en el pecho y patas bordadas con cuentas de colores. Fleco de borlas azul profundo y cadena dorada.",
+  "detalles": [
+   "Terciopelo negro",
+   "Bordado dorado con cristales",
+   "Fleco de borlas azul marino"
+  ],
+  "video": "75ba07f2",
+  "fotos": [
+   {
+    "src": "U:10.webp",
+    "alt": "Bolsa Escarabajo de terciopelo negro con un escarabajo dorado bordado y fleco azul marino"
+   },
+   {
+    "src": "P:img-038.jpg",
+    "alt": "Detalle del escarabajo dorado con ojo de cristal verde, sobre telas de brocado"
+   }
+  ]
+ },
+ {
+  "slug": "te-amo-mucho",
+  "nombre": "Te Amo Mucho",
+  "paleta": [
+   "#9c2a30",
+   "#d6cdcc",
+   "#0a0912"
+  ],
+  "lead": "Un sagrado corazón en llamas con la frase «Te amo mucho», sobre lino estampado de cachemira y fleco negro.",
+  "texto": "Te Amo Mucho es una declaración. El corazón rojo con ramas bordadas y su listón escrito a mano descansan sobre una tela de cachemira gris. Fleco negro a los lados y un asa de tela con encaje que se une a una cadena.",
+  "detalles": [
+   "Tela estampada de cachemira",
+   "Aplique de corazón bordado",
+   "Fleco negro y asa con encaje"
+  ],
+  "fotos": [
+   {
+    "src": "U:11.webp",
+    "alt": "Bolsa Te Amo Mucho con un corazón rojo en llamas bordado y fleco negro"
+   },
+   {
+    "src": "P:img-042.jpg",
+    "alt": "Detalle del corazón rojo con el listón que dice Te amo mucho"
+   },
+   {
+    "src": "U:12.webp",
+    "alt": "Te Amo Mucho de frente, con su asa de encaje y cadena"
+   }
+  ]
+ },
+ {
+  "slug": "colibri",
+  "nombre": "Colibrí",
+  "paleta": [
+   "#0898cc",
+   "#742672",
+   "#b6a68a"
+  ],
+  "lead": "Bordado de pájaro en colores vivos, textil a rayas, lentejuelas rosas y un contorno de borlas doradas.",
+  "texto": "Colibrí es fiesta: al centro un ave bordada en colores intensos, enmarcada por cenefas de flores. A los lados, textil a rayas y ondas de lentejuela rosa. Todo el borde cae en pequeñas borlas doradas. El asa combina dos telas distintas.",
+  "detalles": [
+   "Bordado de ave y cenefas florales",
+   "Textil a rayas y lentejuela",
+   "Contorno de borlas doradas"
+  ],
+  "fotos": [
+   {
+    "src": "U:8.webp",
+    "alt": "Bolsa Colibrí con un ave bordada en colores vivos, rayas, lentejuelas rosas y borlas doradas"
+   },
+   {
+    "src": "P:img-045.jpg",
+    "alt": "Detalle del ave bordada de Colibrí y su contorno de lentejuelas"
+   }
+  ]
+ },
+ {
+  "slug": "chile-y-chole",
+  "nombre": "Chile y Chole",
+  "paleta": [
+   "#8e0a1c",
+   "#231a27",
+   "#cc3e58"
+  ],
+  "lead": "Encaje negro sobre rojo, flores bordadas, rosas de tela y chiles que cuelgan como amuletos. Dos piezas que se acompañan.",
+  "texto": "Chile y Chole son un par: una bolsa larga con fleco en pico y otra de mano con fleco a los costados. Las dos llevan encaje negro sobre fondo rojo, flores bordadas en rosa y rojo, y chiles rojos colgando. Asas de cuentas negras y rojas.",
+  "detalles": [
+   "Encaje negro sobre tela roja",
+   "Flores bordadas y rosas de tela",
+   "Asas de cuentas con chiles"
+  ],
+  "fotos": [
+   {
+    "src": "U:6.webp",
+    "alt": "Las dos bolsas Chile y Chole: encaje negro sobre rojo, flores bordadas, chiles y fleco negro"
+   },
+   {
+    "src": "P:img-049.jpg",
+    "alt": "Detalle de chiles rojos, rosa verde y encaje de Chile y Chole"
+   },
+   {
+    "src": "U:5.webp",
+    "alt": "Chile y Chole colgadas, con asas de cuentas negras"
+   }
+  ]
+ },
+ {
+  "slug": "todas-las-hojas-son-del-viento",
+  "nombre": "Todas las hojas son del viento",
+  "paleta": [
+   "#4a6a9a",
+   "#ae2036",
+   "#cdc4c6"
+  ],
+  "lead": "Tote de talavera azul con un ojo al centro, rodeado de rosas de tela, lentejuelas y borlas de colores en las asas.",
+  "texto": "La más grande de la colección. Una tela estampada como azulejo de talavera, bordes de mezclilla y una corona de rosas rojas y verdes alrededor de un ojo bordado. Las asas tejidas llevan borlas de lana rosa, turquesa y verde.",
+  "detalles": [
+   "Tela estampada tipo talavera",
+   "Rosas de tela y lentejuela",
+   "Asas tejidas con borlas de lana"
+  ],
+  "fotos": [
+   {
+    "src": "U:4.webp",
+    "alt": "Tote Todas las hojas son del viento, estampado de talavera azul con un ojo y rosas de tela"
+   },
+   {
+    "src": "P:img-054.jpg",
+    "alt": "Detalle del ojo bordado rodeado de rosas rojas y verdes"
+   }
+  ]
+ },
+ {
+  "slug": "pavoreal",
+  "nombre": "Pavoreal",
+  "paleta": [
+   "#2b1a28",
+   "#75434e",
+   "#2a3a66"
+  ],
+  "acento": "#2d4683",
+  "lead": "Plumas de pavo real bordadas en hilo dorado sobre terciopelo, con un fleco de borlas azul noche.",
+  "texto": "Pavoreal es la versión más sobria del plumaje: terciopelo oscuro con ojos de pluma en verde, morado y oro, una zona lisa de terciopelo y un fleco largo de borlas azules. Cadena dorada.",
+  "detalles": [
+   "Terciopelo con bordado de plumas",
+   "Hilo dorado",
+   "Fleco de borlas azul noche"
+  ],
+  "fotos": [
+   {
+    "src": "U:2.webp",
+    "alt": "Bolsa Pavoreal de terciopelo morado con plumas de pavo real bordadas y fleco azul"
+   },
+   {
+    "src": "U:1.webp",
+    "alt": "Detalle de Pavoreal sobre piel color miel, con sus borlas azules"
+   },
+   {
+    "src": "U:3.webp",
+    "alt": "Pavoreal en versión azul marino"
+   }
+  ]
+ }
+]

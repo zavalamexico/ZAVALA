@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ZAVALA/_fuente/
+
+Sitemap: https://zavalamexico.github.io/ZAVALA/sitemap.xml

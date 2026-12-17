@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+_fuente/.tmp.html
+__pycache__/

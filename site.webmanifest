@@ -1,0 +1,20 @@
+{
+ "name": "ZAVALA",
+ "short_name": "ZAVALA",
+ "start_url": "/ZAVALA/",
+ "display": "standalone",
+ "background_color": "#f2f0ec",
+ "theme_color": "#1e1e1e",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
