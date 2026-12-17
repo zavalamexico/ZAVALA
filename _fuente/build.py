@@ -272,14 +272,14 @@ def home():
   <video src="assets/video/{p['slug']}.mp4" poster="assets/video/{p['slug']}-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="{e(p['nombre'])} en movimiento" width="720" height="964"></video>
   <span class="float__name">{e(p['nombre'])}</span>
 </a>""" for k, p in enumerate(vids))
-    marquee_txt = "Piezas únicas e irrepetibles ● Hecho a mano en Aguascalientes ● Del retazo a la pieza de autor ● Style made permanent ● "
+    marquee_txt = "Stock limitado ● Hecho a mano en Aguascalientes ● Del retazo a la pieza de autor ● Style made permanent ● "
     body = f"""
 <section class="hero" aria-labelledby="hero-t">
   <div class="hero__eyes">{img('marca/ojos', pre, '', '100vw', 'hero__eyesimg', eager=True, extra=' data-parallax="0.08"')}</div>
   <div class="hero__row wrap"><span data-reveal="lines" data-reveal-trigger="load" data-reveal-delay=".5">Bolsas de autor · Hecho en México</span><span data-reveal="lines" data-reveal-trigger="load" data-reveal-delay=".6">Style made permanent</span></div>
   <h1 id="hero-t" class="hero__title wrap">{svg('zavala', 'hero__word', MARCA)}</h1>
   <div class="hero__foot wrap">
-    <p class="hero__lead" data-reveal="lines" data-reveal-trigger="load" data-reveal-delay=".8">Bolsas únicas e irrepetibles, bordadas a mano a partir de retazos que la industria textil iba a tirar.</p>
+    <p class="hero__lead" data-reveal="lines" data-reveal-trigger="load" data-reveal-delay=".8">Bolsas de autor en stock limitado, bordadas a mano a partir de retazos que la industria textil iba a tirar.</p>
     <a class="btn" href="#coleccion">Ver la colección {ARROW}</a>
   </div>
 </section>
@@ -292,7 +292,7 @@ def home():
     <span class="rhombus" aria-hidden="true"></span>
     <h2 id="historia-t" class="h2" data-reveal="chars">Diseñadora textil mexicana.</h2>
     <p class="big" data-reveal="lines">Un día me di cuenta del gran desperdicio de tela que surge dentro de la industria textil, un pensamiento que me motivó a buscar una forma de corregirlo.</p>
-    <p data-reveal="lines">Desde hace 9 años persigo el objetivo de crear, con sustentabilidad y creatividad, piezas únicas e irrepetibles. Estos diseños nacen de mi deseo de hacer algo por el medio ambiente y de preservar lo artesanal.</p>
+    <p data-reveal="lines">Desde hace 9 años persigo el objetivo de crear, con sustentabilidad y creatividad, piezas de autor hechas a mano. Estos diseños nacen de mi deseo de hacer algo por el medio ambiente y de preservar lo artesanal.</p>
     <div class="story__sign reveal">{svg('lili-romo', 'sign', 'Firma de la diseñadora')}{dots(['#1e1e1e', '#908b80', '#c8c0b0'], 'dots dots--lg')}</div>
   </div>
 </section>
@@ -300,8 +300,8 @@ def home():
 <section class="coll" id="coleccion" aria-labelledby="coleccion-t">
   <div class="coll__head wrap">
     <span class="rhombus" aria-hidden="true"></span>
-    <h2 id="coleccion-t" class="hero-t" data-reveal="chars">Doce piezas,<br>ninguna igual</h2>
-    <p class="coll__note" data-reveal="lines">Cada bolsa existe una sola vez. Cuando se va, se va.</p>
+    <h2 id="coleccion-t" class="hero-t" data-reveal="chars">Doce diseños,<br>stock limitado</h2>
+    <p class="coll__note" data-reveal="lines">Cada diseño se hace en pocas piezas. Pregúntanos por WhatsApp si está disponible.</p>
   </div>
   <div class="pgrid wrap">
 {cards}
@@ -326,7 +326,7 @@ def home():
     <ul class="why__list">
       <li class="reveal"><b>Retazo</b><span>Telas sobrantes de la industria: terciopelos, brocados, encajes, mezclilla.</span></li>
       <li class="reveal" style="--d:.1s"><b>Mano</b><span>Bordado, pedrería y armado a mano, pieza por pieza.</span></li>
-      <li class="reveal" style="--d:.2s"><b>Única</b><span>Ninguna combinación se repite. La tuya no la tiene nadie más.</span></li>
+      <li class="reveal" style="--d:.2s"><b>Limitada</b><span>Cada diseño depende de los retazos que hay, por eso se hacen pocas piezas.</span></li>
     </ul>
   </div>
 </section>
@@ -350,7 +350,7 @@ def home():
           "address": {"@type": "PostalAddress", "streetAddress": "Calle Juan de Montoro 447", "addressLocality": "Aguascalientes",
                       "addressRegion": "Ags.", "postalCode": "20000", "addressCountry": "MX"}}
     return layout(pre=pre, path="", title="ZAVALA · Bolsas de autor hechas a mano con retazos textiles",
-                  desc="Bolsas únicas e irrepetibles, bordadas a mano en Aguascalientes a partir de retazos textiles. Conoce la colección de ZAVALA.",
+                  desc="Bolsas de autor en stock limitado, bordadas a mano en Aguascalientes a partir de retazos textiles. Conoce la colección de ZAVALA.",
                   body=body, body_cls="is-home", jsonld=ld)
 
 
@@ -401,14 +401,14 @@ def pieza(idx):
     <span class="rhombus" aria-hidden="true"></span>
     <p class="pi__lead" data-reveal="lines">{e(p['lead'])}</p>
     <p class="pi__text" data-reveal="lines">{e(p['texto'])}</p>
-    <p class="pi__after" data-reveal="lines"><strong>Pieza única:</strong> hecha a mano con retazos textiles. No se repite.</p>
+    <p class="pi__after" data-reveal="lines"><strong>Stock limitado:</strong> hecha a mano con retazos textiles. Pregúntanos por WhatsApp si está disponible.</p>
   </section>
 
   <section class="pm wrap" aria-label="Ficha">
     <div class="pm__inner">
       <div class="pm__col reveal"><h2 class="pm__label">Detalles</h2><ul class="pm__value">{det}</ul></div>
       <div class="pm__col reveal" style="--d:.08s"><h2 class="pm__label">Paleta</h2><ul class="pm__dots">{pal}</ul></div>
-      <div class="pm__col reveal" style="--d:.16s"><h2 class="pm__label">Edición</h2><p class="pm__value">1 de 1</p></div>
+      <div class="pm__col reveal" style="--d:.16s"><h2 class="pm__label">Disponibilidad</h2><p class="pm__value">Stock limitado</p></div>
     </div>
     <p class="pm__cta reveal"><a class="cta" href="{wa(msg)}" target="_blank" rel="noopener">{ICON_WA}<span>La quiero · Preguntar por WhatsApp</span></a></p>
   </section>
@@ -475,8 +475,8 @@ TERMINOS = f"""
 <p class="legal__upd">Última actualización: {date.today().strftime('%d/%m/%Y')}</p>
 <h2>1. Qué ofrece este sitio</h2>
 <p>Este sitio muestra las piezas de {MARCA}. Es un catálogo informativo: no se realizan compras ni pagos dentro de la página. Los pedidos se acuerdan directamente por WhatsApp, correo o Instagram.</p>
-<h2>2. Piezas únicas</h2>
-<p>Cada bolsa está hecha a mano con retazos textiles, por lo que es única. Las fotos son de la pieza real, pero los colores pueden variar ligeramente según tu pantalla. La disponibilidad se confirma al momento de escribirnos.</p>
+<h2>2. Piezas hechas a mano y stock limitado</h2>
+<p>Cada bolsa está hecha a mano con retazos textiles. Algunos diseños pueden volver a hacerse, pero siempre en pocas piezas y con ligeras diferencias de tela, color o bordado entre una y otra. Las fotos son de piezas reales, pero los colores pueden variar ligeramente según tu pantalla. La disponibilidad se confirma al momento de escribirnos.</p>
 <h2>3. Precios y pago</h2>
 <p>Los precios están en pesos mexicanos y te los confirmamos por WhatsApp o correo al consultar la disponibilidad de la pieza. Aceptamos tarjeta de crédito o débito, PayPal y pagos fuera de línea (transferencia o depósito bancario). Los pagos con tarjeta se procesan a través de plataformas seguras de terceros, como PayPal o Mercado Pago.</p>
 <h2>4. Envíos</h2>
@@ -498,7 +498,7 @@ def notfound():
     body = f"""<section class="nf wrap">
   <p class="eyebrow">Error 404</p>
   <h1 class="display">Esta página<br>se fue con el viento.</h1>
-  <p class="big">Como nuestras piezas: lo que se va, no vuelve. Pero la colección sigue aquí.</p>
+  <p class="big">La colección sigue aquí, hecha a mano y en stock limitado.</p>
   <a class="btn btn--xl" href="{b}">Volver al inicio {ARROW}</a>
 </section>"""
     # La 404 puede servirse desde cualquier ruta, por eso usa rutas absolutas.

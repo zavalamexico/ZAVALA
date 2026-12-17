@@ -39,7 +39,7 @@ function ogPieza(p) {
   .r img{position:absolute;inset:40px 40px 0 0;width:430px;height:590px;object-fit:cover}
   </style><body><div class="l"><div class="w">${svg('zavala')}</div><h1>${p.nombre}</h1>
   <div class="d"><i style="background:${c1}"></i><i style="background:${c2}"></i><i style="background:${c3}"></i></div>
-  <p>Pieza única · Hecha a mano</p></div><div class="r"><img src="${foto}"></div></body></html>`;
+  <p>Stock limitado · Hecha a mano</p></div><div class="r"><img src="${foto}"></div></body></html>`;
 }
 
 function ogHome() {
