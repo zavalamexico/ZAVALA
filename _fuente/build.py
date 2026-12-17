@@ -31,7 +31,7 @@ FORM_URL = os.environ.get("FORM_URL", "https://script.google.com/macros/s/AKfycb
 MARCA = "ZAVALA"
 WHATSAPP = "524495253010"          # 449 525 3010, con lada de México (52)
 TELEFONO_VISIBLE = "449 525 3010"
-CORREO = "lilicayco2@gmail.com"
+CORREO = "zavalaa.mexico@gmail.com"
 INSTAGRAM = "zavala.mexico"
 DIRECCION = "Calle Juan de Montoro #447, Aguascalientes, Ags., 20000"
 MAPA = "https://www.google.com/maps/search/?api=1&query=" + quote("Calle Juan de Montoro 447, Aguascalientes, Ags. 20000")
@@ -517,7 +517,11 @@ if FORM_URL:
     AV_INTRO = "Este sitio no usa cookies ni muestra publicidad." if UMAMI_ID else "Este sitio no usa cookies y no instala herramientas de analítica ni publicidad."
     AV_DATOS = ("Tratamos los datos que nos das de dos formas: tu nombre y correo, si los dejas en el formulario de novedades "
                 "del pie de página, y los que nos compartes cuando nos escribes por WhatsApp, correo o Instagram: nombre, "
-                "teléfono o usuario, correo y, si haces un pedido, dirección de envío.")
+                "teléfono o usuario, correo y, si haces un pedido, dirección de envío. Si te suscribes, además "
+                "guardamos tu nombre de pila solo en tu propio navegador (almacenamiento local; no es una cookie) para "
+                "saludarte cuando vuelvas y ponerlo en tu mensaje de WhatsApp. Ese dato no se envía a ningún lado y "
+                "puedes borrarlo cuando quieras con «¿No eres tú?» en el pie de página o borrando los datos del sitio "
+                "en tu navegador.")
     AV_FIN = (" Si te suscribes a las novedades, usamos tu nombre y correo solo para avisarte de piezas nuevas "
               "o de diseños que vuelven a estar disponibles.")
     AV_GOOGLE = ("Los contactos del formulario de novedades se guardan en una hoja de cálculo privada de Google "

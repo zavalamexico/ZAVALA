@@ -15,8 +15,11 @@ Usa la cuenta de Google que prefieras: la hoja y los contactos quedan solo en es
 2. Borra lo que aparece en el editor y pega todo este código:
 
 ```javascript
-// Recibe el formulario de novedades del sitio de ZAVALA y lo guarda en la hoja "Contactos".
+// Recibe el formulario de novedades del sitio de ZAVALA, lo guarda en la hoja "Contactos"
+// y te manda un correo de aviso por cada suscripción nueva.
 const HOJA = 'Contactos';
+// Correo que recibe el aviso. Déjalo vacío ('') para recibirlo en la cuenta dueña de esta hoja.
+const AVISAR_A = '';
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -35,7 +38,20 @@ function doPost(e) {
   } finally {
     candado.releaseLock();
   }
+  avisar_(nombre, correo, limpiar_(p.pagina, 200));
   return respuesta_(true);
+}
+
+// Correo de aviso (si falla, la suscripción ya quedó guardada en la hoja).
+function avisar_(nombre, correo, pagina) {
+  try {
+    MailApp.sendEmail(AVISAR_A || Session.getEffectiveUser().getEmail(),
+      'ZAVALA · Nueva suscripción: ' + nombre,
+      nombre + ' (' + correo + ') se apuntó a las novedades desde ' + (pagina || 'el sitio') + '.\n\n' +
+      'Ver la hoja: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+  } catch (err) {
+    console.error(err);
+  }
 }
 
 // Quita espacios, recorta y evita que un texto se interprete como fórmula en la hoja.
@@ -73,3 +89,18 @@ O simplemente pásale la URL a quien mantiene el sitio.
 
 Si algún día cambias el código, usa **Implementar → Administrar implementaciones → Editar →
 Versión: nueva** para que la URL siga siendo la misma.
+
+## 5. Aviso por correo de cada suscripción
+
+El código de arriba ya incluye el aviso (función `avisar_`). Si tu hoja tiene una versión anterior
+del código, sin aviso:
+
+1. En la hoja: **Extensiones → Apps Script**, borra todo y pega el código completo de arriba.
+   Si quieres el aviso en otro correo, escríbelo en `AVISAR_A` (por ejemplo `'zavalaa.mexico@gmail.com'`).
+2. Guarda (disquete).
+3. **Implementar → Administrar implementaciones →** lápiz **Editar → Versión: Nueva versión → Implementar**.
+   No uses «Nueva implementación»: cambiaría la URL y el formulario dejaría de llegar.
+4. Google pedirá autorizar un permiso nuevo («Enviar correo electrónico en tu nombre»): elige tu
+   cuenta → *Configuración avanzada* → *Ir a … (no seguro)* → **Permitir**.
+5. Activa las notificaciones de la app de Gmail en tu teléfono para que el aviso te llegue al momento.
+   Gmail permite unos 100 correos de este tipo al día, más que suficiente.

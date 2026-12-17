@@ -503,6 +503,96 @@
   });
 
   /* ------------------------------------------------------------------ */
+  /* Saludo: si alguien se apuntó a las novedades, su nombre se guarda   */
+  /* SOLO en su navegador (no se manda a ningún lado) para saludarle y   */
+  /* ponerlo en el mensaje de WhatsApp. «¿No eres…?» lo borra.           */
+  /* ------------------------------------------------------------------ */
+  var NOMBRE_KEY = 'zv-nombre';
+  var primerNombre = function (t) {
+    var w = String(t || '').trim().split(/\s+/)[0] || '';
+    w = w.replace(/[<>"'`]/g, '').slice(0, 30);
+    return w ? w.charAt(0).toUpperCase() + w.slice(1) : '';
+  };
+  var leerNombre = function () { try { return primerNombre(localStorage.getItem(NOMBRE_KEY)); } catch (e) { return ''; } };
+  var guardarNombre = function (n) { try { if (n) localStorage.setItem(NOMBRE_KEY, n); else localStorage.removeItem(NOMBRE_KEY); } catch (e) {} };
+
+  /* Mensajes de WhatsApp: «Hola ZAVALA, soy Ana. Me interesa…» */
+  var waLinks = $$('a[href^="https://wa.me/"]');
+  waLinks.forEach(function (a) { a.setAttribute('data-wa', a.getAttribute('href')); });
+  var nombreEnWhatsApp = function (n) {
+    waLinks.forEach(function (a) {
+      var orig = a.getAttribute('data-wa'), q = orig.indexOf('?text=');
+      if (!n || q < 0) { a.setAttribute('href', orig); return; }
+      var t = decodeURIComponent(orig.slice(q + 6)), pre = 'Hola ZAVALA, ';
+      if (t.indexOf(pre) === 0) {
+        var resto = t.slice(pre.length);
+        t = pre + 'soy ' + n + '. ' + resto.charAt(0).toUpperCase() + resto.slice(1);
+      }
+      a.setAttribute('href', orig.slice(0, q) + '?text=' + encodeURIComponent(t));
+    });
+  };
+
+  /* Pie de página: en vez del formulario, «Ya estás en la lista» */
+  var nlForm = document.querySelector('[data-nl]');
+  var nlLead = nlForm && nlForm.querySelector('.nl__lead');
+  var nlLeadOrig = nlLead ? nlLead.textContent : '';
+  var nlHi = null;
+  var pieConNombre = function (n, nuevo) {
+    if (!nlForm) return;
+    if (!nlHi) {
+      nlHi = document.createElement('div');
+      nlHi.className = 'nl__hi';
+      nlHi.innerHTML = '<p class="nl__hi-ok">Ya estás en la lista ✓</p><button type="button" class="nl__forget"></button>';
+      nlForm.querySelector('.nl__form').appendChild(nlHi);
+      nlHi.querySelector('button').addEventListener('click', olvidar);
+    }
+    nlForm.classList.toggle('is-known', !!n);
+    if (n) {
+      nlLead.textContent = (nuevo ? '¡Listo, ' + n + '!' : 'Hola de nuevo, ' + n + '.') + ' Te avisaremos cuando haya piezas nuevas o vuelva un diseño.';
+      nlHi.querySelector('button').textContent = '¿No eres ' + n + '?';
+    } else {
+      nlLead.textContent = nlLeadOrig;
+    }
+  };
+
+  /* Saludo discreto, una vez por visita */
+  var toast = null;
+  var saludar = function (n) {
+    if (!n) return;
+    try { if (sessionStorage.getItem('zv-hola')) return; sessionStorage.setItem('zv-hola', '1'); } catch (e) {}
+    if (toast) toast.remove();
+    toast = document.createElement('div');
+    toast.className = 'hola';
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = '<span class="hola__t"></span><button type="button" class="hola__x" aria-label="Cerrar">×</button>';
+    toast.querySelector('.hola__t').textContent = 'Hola de nuevo, ' + n;
+    document.body.appendChild(toast);
+    var t = toast;
+    var cerrar = function () { t.classList.remove('is-in'); setTimeout(function () { t.remove(); }, 600); };
+    t.querySelector('.hola__x').addEventListener('click', cerrar);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('is-in'); }); });
+    setTimeout(cerrar, 5200);
+  };
+
+  var olvidar = function () {
+    guardarNombre('');
+    nombreEnWhatsApp('');
+    pieConNombre('');
+    if (toast) toast.remove();
+    var f = nlForm && nlForm.querySelector('input[name="nombre"]');
+    if (f) f.focus();
+  };
+
+  var conocido = leerNombre();
+  if (conocido) {
+    nombreEnWhatsApp(conocido);
+    pieConNombre(conocido);
+    setTimeout(function () { saludar(conocido); }, 1400);
+  }
+  var _guardar = guardarNombre;
+  guardarNombre = function (n, nuevo) { _guardar(n); nombreEnWhatsApp(n); pieConNombre(n, nuevo); };
+
+  /* ------------------------------------------------------------------ */
   /* Formulario de novedades: envía nombre y correo a Google Sheets      */
   /* ------------------------------------------------------------------ */
   $$('[data-nl]').forEach(function (form) {
@@ -516,9 +606,12 @@
       data.append('pagina', location.pathname);
       btn.disabled = true;
       msg.textContent = 'Enviando…';
+      var nombre = primerNombre(data.get('nombre'));
       fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
         .then(function () {
           form.reset(); msg.textContent = '¡Gracias! Ya estás en la lista. Te avisaremos de las piezas nuevas.';
+          try { sessionStorage.setItem('zv-hola', '1'); } catch (e) {} // en esta visita ya no hace falta saludar
+          setTimeout(function () { guardarNombre(nombre, true); }, 2200); // deja leer el «¡Gracias!»
           if (window.umami && umami.track) umami.track('Suscripción a novedades'); // solo cuenta, sin datos
         })
         .catch(function () { msg.textContent = 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.'; })
