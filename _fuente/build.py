@@ -220,6 +220,15 @@ def header(pre):
 </dialog>"""
 
 
+NUMEROS = ("Cero Un Dos Tres Cuatro Cinco Seis Siete Ocho Nueve Diez Once Doce Trece Catorce Quince Dieciséis "
+           "Diecisiete Dieciocho Diecinueve Veinte Veintiún Veintidós Veintitrés Veinticuatro Veinticinco").split()
+
+
+def cuantos(n):
+    """Número de piezas en palabras para el título de la colección («Doce diseños»)."""
+    return NUMEROS[n] if n < len(NUMEROS) else str(n)
+
+
 def newsletter(pre):
     """Formulario corto para dejar nombre y correo (se guarda en Google Sheets)."""
     if not FORM_URL:
@@ -315,7 +324,7 @@ def home():
 <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>{marquee_txt * 2}</span><span>{marquee_txt * 2}</span></div></div>
 
 <section class="story wrap" id="historia" aria-labelledby="historia-t">
-  <figure class="story__fig reveal" data-parallax="-0.06">{img('marca/retrato', pre, 'Mujer con blusa de satín y bolsa ZAVALA de piel de vaca con fleco negro', '(min-width: 900px) 40vw, 90vw')}</figure>
+  <figure class="story__fig reveal"><div data-parallax="-0.06">{img('marca/retrato', pre, 'Mujer con blusa de satín y bolsa ZAVALA de piel de vaca con fleco negro', '(min-width: 900px) 40vw, 90vw')}</div></figure>
   <div class="story__txt">
     <span class="rhombus" aria-hidden="true"></span>
     <h2 id="historia-t" class="h2" data-reveal="chars">Diseñadora textil mexicana.</h2>
@@ -328,7 +337,7 @@ def home():
 <section class="coll" id="coleccion" aria-labelledby="coleccion-t">
   <div class="coll__head wrap">
     <span class="rhombus" aria-hidden="true"></span>
-    <h2 id="coleccion-t" class="hero-t" data-reveal="chars">Doce diseños,<br>stock limitado</h2>
+    <h2 id="coleccion-t" class="hero-t" data-reveal="chars">{cuantos(len(PIEZAS))} diseños,<br>stock limitado</h2>
     <p class="coll__note" data-reveal="lines">Cada diseño se hace en pocas piezas. Pregúntanos por WhatsApp si está disponible.</p>
   </div>
   <div class="pgrid wrap">
@@ -427,6 +436,7 @@ def pieza(idx):
 
   <section class="pi wrap" aria-label="Sobre la pieza">
     <span class="rhombus" aria-hidden="true"></span>
+    <p class="pi__cta reveal"><a class="cta" href="{wa(msg)}" target="_blank" rel="noopener">{ICON_WA}<span>La quiero · Preguntar por WhatsApp</span></a></p>
     <p class="pi__lead" data-reveal="lines">{e(p['lead'])}</p>
     <p class="pi__text" data-reveal="lines">{e(p['texto'])}</p>
     <p class="pi__after" data-reveal="lines"><strong>Stock limitado:</strong> hecha a mano con retazos textiles. Pregúntanos por WhatsApp si está disponible.</p>
@@ -438,7 +448,6 @@ def pieza(idx):
       <div class="pm__col reveal" style="--d:.08s"><h2 class="pm__label">Paleta</h2><ul class="pm__dots">{pal}</ul></div>
       <div class="pm__col reveal" style="--d:.16s"><h2 class="pm__label">Disponibilidad</h2><p class="pm__value">Stock limitado</p></div>
     </div>
-    <p class="pm__cta reveal"><a class="cta" href="{wa(msg)}" target="_blank" rel="noopener">{ICON_WA}<span>La quiero · Preguntar por WhatsApp</span></a></p>
   </section>
 
   <section class="ps" aria-label="Fotos de {e(nombre)}" data-ps>

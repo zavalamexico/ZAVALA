@@ -7,6 +7,13 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  /* El navegador mueve con CSS lo que depende del scroll (sin retraso en celular) */
+  var cssScroll = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: 0 40svh'));
+  /* En celular la barra del navegador cambia la altura al hacer scroll: solo recalculamos si cambia el ancho */
+  var onWidthResize = function (fn) {
+    var w = window.innerWidth;
+    window.addEventListener('resize', function () { if (window.innerWidth !== w) { w = window.innerWidth; fn(); } });
+  };
 
   /* ------------------------------------------------------------------ */
   /* Scroll suave                                                        */
@@ -211,9 +218,11 @@
       stage.style.setProperty('--ph', p.toFixed(4));
     };
     fitHero();
-    setProgress(window.scrollY);
-    onScrollFns.push(setProgress);
-    window.addEventListener('resize', function () { fitHero(); setProgress(window.scrollY); });
+    if (!cssScroll) {
+      setProgress(window.scrollY);
+      onScrollFns.push(setProgress);
+    }
+    onWidthResize(function () { fitHero(); if (!cssScroll) setProgress(window.scrollY); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
   }
 
@@ -401,7 +410,7 @@
     };
     var openSlide = function (s) { if (s && s.getAttribute('data-full') && lightbox) { lightbox(s.getAttribute('data-full'), s.getAttribute('data-alt')); return true; } return false; };
     measure(); render();
-    window.addEventListener('resize', function () { var idx = Math.round(target / stepW); measure(); target = x = idx * stepW; render(); });
+    onWidthResize(function () { var idx = Math.round(target / stepW); measure(); target = x = idx * stepW; render(); });
 
     track.addEventListener('pointerdown', function (ev) {
       if (ev.button !== 0) return;
@@ -535,14 +544,17 @@
   /* Parallax suave (fotos del inicio)                                   */
   /* ------------------------------------------------------------------ */
   var par = $$('[data-parallax]');
-  if (par.length && !reduce) {
+  par.forEach(function (el) { el.style.setProperty('--pk', parseFloat(el.getAttribute('data-parallax')) || 0); });
+  if (par.length && !reduce && !cssScroll) {
+    var off = par.map(function () { return 0; });
     var upd = function () {
-      var vh = window.innerHeight;
-      par.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
+      var vh = window.innerHeight, rects = par.map(function (el) { return el.getBoundingClientRect(); });
+      par.forEach(function (el, i) {
+        var r = rects[i], top = r.top - off[i]; // posición sin el desplazamiento que ya le pusimos
+        if (r.bottom < -200 || top > vh + 200) return;
         var k = parseFloat(el.getAttribute('data-parallax')) || 0;
-        el.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - vh / 2) * k).toFixed(1) + 'px,0)';
+        off[i] = (top + r.height / 2 - vh / 2) * k;
+        el.style.transform = 'translate3d(0,' + off[i].toFixed(1) + 'px,0)';
       });
     };
     onScrollFns.push(upd);

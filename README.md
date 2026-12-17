@@ -30,6 +30,8 @@ dirección como `SITE_URL`.
 
 ## Editar piezas o textos
 
+**Para agregar o cambiar una bolsa, sigue la guía paso a paso: [`_fuente/agregar-una-bolsa.md`](_fuente/agregar-una-bolsa.md).** El programa `_fuente/agregar_pieza.py` prepara las fotos, el recorte sin fondo y el video.
+
 - Textos, colores y fotos de cada bolsa: `_fuente/piezas.json`. El color del título gigante
   sale solo de la paleta; para elegirlo a mano agrega `"acento": "#hex"` a la pieza.
 - Cada pieza usa una foto con el fondo recortado (`assets/img/recortes/`). Si agregas una bolsa
