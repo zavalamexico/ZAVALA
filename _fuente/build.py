@@ -24,7 +24,7 @@ BASE_PATH = (urlparse(SITE_URL).path.rstrip("/") + "/") or "/"
 # Formulario de novedades del pie de página (nombre y correo). Pega aquí la URL de la
 # "aplicación web" de Google Apps Script que guarda los contactos en tu hoja de Google
 # Sheets (ver _fuente/formulario-google-sheets.md). Vacío = el formulario no se muestra.
-FORM_URL = os.environ.get("FORM_URL", "").strip()
+FORM_URL = os.environ.get("FORM_URL", "https://script.google.com/macros/s/AKfycbwFi_BEhsAKt86odykvEt5GuMGCnXfXK5ai7oXYndTAdMMlBIz8RtVuDdm64m8SuMkG/exec").strip()
 
 MARCA = "ZAVALA"
 WHATSAPP = "524495253010"          # 449 525 3010, con lada de México (52)
