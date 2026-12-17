@@ -9,7 +9,7 @@ Listo para publicarse gratis en **GitHub Pages**.
 ```
 index.html                 Inicio: historia, colección, videos, manifiesto, contacto
 piezas/<nombre>/index.html Una página por bolsa (12)
-privacidad/  terminos/     Páginas legales (BORRADOR)
+privacidad/  terminos/     Páginas legales
 404.html                   Página de error propia
 assets/                    CSS, JS, fuentes, fotos (WebP), videos, íconos, imágenes para compartir
 _fuente/                   Datos y generador del sitio (no se publica en Google)
@@ -53,8 +53,8 @@ node _fuente/imagenes_sociales.js
 
 | # | Punto | Estado |
 |---|-------|--------|
-| 1 | Página de privacidad | ✅ Borrador en `/privacidad/`, enlazada en el pie. Falta [RELLENAR] |
-| 2 | Términos y condiciones | ✅ Borrador en `/terminos/`, enlazado en el pie. Faltan [RELLENAR] |
+| 1 | Página de privacidad | ✅ En `/privacidad/`, enlazada en el pie. Conviene que la revise un abogado |
+| 2 | Términos y condiciones | ✅ En `/terminos/`, enlazados en el pie, con envíos, cambios y pagos de la tienda anterior. Conviene que los revise un abogado |
 | 3 | Secretos fuera del front | ✅ No hay claves ni contraseñas |
 | 4 | HTTPS forzado | ⏳ Activar "Enforce HTTPS" en GitHub Pages |
 | 5 | Aviso de cookies | ✅ No hace falta: el sitio no usa cookies ni carga servicios de terceros (fuentes alojadas en el propio sitio) |

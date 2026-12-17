@@ -444,7 +444,7 @@ def pieza(idx):
 def legal(slug, title, desc, inner):
     pre = "../"
     body = f"""<section class="legal wrap">
-  <p class="eyebrow">Legal · Borrador</p>
+  <p class="eyebrow">Legal</p>
   <h1 class="display">{e(title)}</h1>
   <div class="legal__body">{inner}</div>
 </section>"""
@@ -454,15 +454,15 @@ def legal(slug, title, desc, inner):
 PRIVACIDAD = f"""
 <p class="legal__upd">Última actualización: {date.today().strftime('%d/%m/%Y')}</p>
 <h2>1. Responsable</h2>
-<p>[RELLENAR: nombre completo o razón social], quien comercializa la marca {MARCA}, con domicilio en {DIRECCION}, es responsable del tratamiento de tus datos personales. Contacto: <a href="mailto:{CORREO}">{CORREO}</a>.</p>
+<p>Liliana Romo (Lili Romo Taller de Diseño), quien comercializa la marca {MARCA}, con domicilio en {DIRECCION}, es responsable del tratamiento de tus datos personales. Contacto: <a href="mailto:{CORREO}">{CORREO}</a>.</p>
 <h2>2. Qué datos tratamos</h2>
 <p>Este sitio no tiene formularios, no usa cookies y no instala herramientas de analítica ni publicidad. Solo tratamos los datos que tú nos compartes cuando nos escribes por WhatsApp, correo o Instagram: nombre, teléfono o usuario, correo y, si haces un pedido, dirección de envío.</p>
 <h2>3. Para qué los usamos</h2>
 <p>Para responder tus preguntas, confirmar la disponibilidad de una pieza, acordar el pago y hacer el envío. No usamos tus datos para otros fines ni los vendemos.</p>
 <h2>4. Con quién los compartimos</h2>
-<p>Únicamente con la paquetería que entrega tu pedido, cuando aplique. WhatsApp, Instagram y el proveedor de correo tienen sus propias políticas de privacidad.</p>
+<p>Únicamente con la paquetería que entrega tu pedido y, si pagas con tarjeta, con la plataforma de pago (como PayPal o Mercado Pago). Los pagos se procesan en esas plataformas seguras: {MARCA} no guarda tus datos bancarios ni de tarjeta. WhatsApp, Instagram y el proveedor de correo tienen sus propias políticas de privacidad.</p>
 <h2>5. Cuánto tiempo los guardamos</h2>
-<p>[RELLENAR: plazo, por ejemplo, mientras dure la relación comercial y hasta 12 meses después].</p>
+<p>Solo el tiempo necesario para atender tu pedido, hacer el envío y resolver cualquier cambio o devolución. Después los eliminamos, salvo los datos que la ley fiscal nos obligue a conservar.</p>
 <h2>6. Tus derechos (ARCO)</h2>
 <p>Puedes pedir el acceso, rectificación, cancelación u oposición al uso de tus datos, así como revocar tu consentimiento, escribiendo a <a href="mailto:{CORREO}">{CORREO}</a>. Te responderemos en un plazo máximo de 20 días hábiles.</p>
 <h2>7. Alojamiento del sitio</h2>
@@ -478,13 +478,14 @@ TERMINOS = f"""
 <h2>2. Piezas únicas</h2>
 <p>Cada bolsa está hecha a mano con retazos textiles, por lo que es única. Las fotos son de la pieza real, pero los colores pueden variar ligeramente según tu pantalla. La disponibilidad se confirma al momento de escribirnos.</p>
 <h2>3. Precios y pago</h2>
-<p>[RELLENAR: cómo se informan los precios, métodos de pago aceptados y si se requiere anticipo].</p>
+<p>Los precios están en pesos mexicanos y te los confirmamos por WhatsApp o correo al consultar la disponibilidad de la pieza. Aceptamos tarjeta de crédito o débito, PayPal y pagos fuera de línea (transferencia o depósito bancario). Los pagos con tarjeta se procesan a través de plataformas seguras de terceros, como PayPal o Mercado Pago.</p>
 <h2>4. Envíos</h2>
-<p>[RELLENAR: zonas de envío, paquetería, tiempos estimados y quién paga el envío].</p>
+<p>Enviamos con paqueterías rastreables y confiables, en un empaque especial que protege el bordado durante el trayecto. Siempre te compartimos tu número de guía. Las piezas disponibles se envían en 3 a 5 días hábiles; para los diseños personalizados, te avisamos la fecha de envío cuando la pieza esté terminada en el taller. El costo de envío depende del destino, corre por cuenta de quien compra y te lo informamos antes de pagar. Una vez que el paquete está en manos de la paquetería, la responsabilidad del traslado pasa a la empresa transportista.</p>
 <h2>5. Cambios y devoluciones</h2>
-<p>[RELLENAR: si se aceptan cambios o devoluciones, en qué plazo y en qué condiciones].</p>
+<p>Si no estás satisfecha con una pieza disponible (no personalizada), puedes pedir un cambio o devolución dentro de los 7 días naturales siguientes a recibirla. La bolsa debe regresar sin usar, con sus etiquetas originales y en el mismo empaque protector. Los gastos de envío de regreso al taller corren por tu cuenta. Si se cumplen las condiciones, procesamos el reembolso o el cambio en un plazo de 10 días hábiles.</p>
+<p>Los diseños personalizados o hechos a medida no tienen cambio ni devolución, salvo que presenten un defecto de fabricación comprobable. Al ser piezas hechas a mano, las ligeras variaciones de color o de patrón son parte de su carácter y no se consideran defecto. Si tu pedido llega dañado o incompleto, escríbenos de inmediato con fotos del daño y le daremos prioridad.</p>
 <h2>6. Cuidado de las piezas</h2>
-<p>[RELLENAR: recomendaciones de cuidado, por ejemplo, limpieza en seco y evitar humedad].</p>
+<p>Guarda tu bolsa en un lugar seco, lejos del sol directo y la humedad, de preferencia en una bolsa de tela. No la laves en lavadora ni la mojes: límpiala con un paño suave y seco, o llévala a una tintorería de confianza. Cuida que los flecos, cuentas y bordados no se atoren, y evita cargarla con más peso del necesario.</p>
 <h2>7. Propiedad intelectual</h2>
 <p>Los diseños, fotografías, textos y la marca {MARCA} pertenecen a su titular. No se permite su copia o uso comercial sin autorización.</p>
 <h2>8. Contacto</h2>
