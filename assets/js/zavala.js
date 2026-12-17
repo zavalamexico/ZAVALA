@@ -202,15 +202,15 @@
       var s = title.offsetHeight;
       var restY = clamp((safeTop + limit) / 2, safeTop + s / 2, Math.max(safeTop + s / 2, limit - s / 2));
       stage.style.setProperty('--ph-rest-y', restY + 'px');
+      // el título cae hasta quedar detrás de la bolsa (que sube)
+      var rise = parseFloat(getComputedStyle(ph).getPropertyValue('--ph-rise')) * window.innerHeight / 100 || 0;
+      var target = bag.offsetTop + bag.offsetHeight * (mobile ? 0.5 : 0.58) + rise;
+      stage.style.setProperty('--ph-fall', (target - restY) + 'px');
       if (mobile) {
-        stage.style.setProperty('--ph-fall', '0px');
-        stage.style.setProperty('--ph-meta-shift', '0px');
         stage.style.setProperty('--ph-meta-top', Math.max(hdrH + 4, restY - s / 2 - 16 - meta.offsetHeight) + 'px');
+        stage.style.setProperty('--ph-meta-shift', '0px'); // «Pieza 02 de 12» se va con la página
         return;
       }
-      var rise = parseFloat(getComputedStyle(ph).getPropertyValue('--ph-rise')) * window.innerHeight / 100 || 0;
-      var target = bag.offsetTop + bag.offsetHeight * 0.58 + rise;
-      stage.style.setProperty('--ph-fall', (target - restY) + 'px');
       stage.style.setProperty('--ph-meta-shift', Math.max(0, target + s / 2 + 50 - meta.offsetTop) + 'px');
     };
     var setProgress = function (y) {

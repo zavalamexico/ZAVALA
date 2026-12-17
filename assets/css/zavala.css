@@ -255,7 +255,8 @@ html:not(.vt) .ph__img{animation:bagIn 1.5s var(--ease-expo) .1s both}
 
 /* ---------- pieza: intro y ficha ---------- */
 .pi{max-width:1040px;text-align:center;padding-top:calc(var(--space-l) + 24vh)}
-.pi__cta{margin-bottom:var(--space-m)}
+.pi__cta{margin-bottom:calc(var(--space-m) + 1.75rem)}
+.js .pi__cta.reveal{transform:none} /* solo aparece; no baja hacia el texto */
 .pi__lead{font:400 var(--text-large)/1.3 var(--fb);text-wrap:pretty}
 .pi__text{margin:1.6em auto 0;max-width:62ch;font-size:var(--text-medium);line-height:1.55;text-wrap:pretty}
 .pi__after{margin-top:2.2em;font-size:var(--text-small)}
@@ -363,7 +364,7 @@ html:not(.vt) .ph__img{animation:bagIn 1.5s var(--ease-expo) .1s both}
   .ph__meta{bottom:auto;top:var(--ph-meta-top,18%);display:block;text-align:center;padding-inline:var(--pad)}
   .ph__mi--r{display:none}
   .ph__mi br{display:none}
-  .pi{padding-top:calc(var(--space-m) + 26vh)}
+  .pi{padding-top:var(--space-m)}
   .ps{--ps-w:70vw;--ps-gap:24px}
   .op__track{grid-auto-columns:40vw}
   .ftr__grid{grid-template-columns:1fr 1fr}
@@ -395,7 +396,7 @@ html:not(.vt) .ph__img{animation:bagIn 1.5s var(--ease-expo) .1s both}
   .hdr{grid-template-columns:auto 1fr;}
   .hdr__brand{grid-column:1;align-items:flex-start;padding-left:0}
   .hdr__end{grid-column:2}
-  .ph{--ph-to:.64;--bag-h:66vh}
+  .ph{--ph-to:.64;--bag-h:66vh;--ph-rise:-14vh}
   .ps{--ps-w:80vw;--ps-gap:16px}
   .op__track{grid-auto-columns:82%}
   .dots i{width:11px;height:11px}
