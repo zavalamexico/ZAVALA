@@ -462,7 +462,7 @@ PRIVACIDAD = f"""
 <h2>4. Con quién los compartimos</h2>
 <p>Únicamente con la paquetería que entrega tu pedido y, si pagas con tarjeta, con la plataforma de pago (como PayPal o Mercado Pago). Los pagos se procesan en esas plataformas seguras: {MARCA} no guarda tus datos bancarios ni de tarjeta. WhatsApp, Instagram y el proveedor de correo tienen sus propias políticas de privacidad.</p>
 <h2>5. Cuánto tiempo los guardamos</h2>
-<p>Solo el tiempo necesario para atender tu pedido, hacer el envío y resolver cualquier cambio o devolución. Después los eliminamos, salvo los datos que la ley fiscal nos obligue a conservar.</p>
+<p>Los conservamos hasta 12 meses después de tu última compra o mensaje. Después los eliminamos, salvo los datos que la ley fiscal nos obligue a guardar por más tiempo.</p>
 <h2>6. Tus derechos (ARCO)</h2>
 <p>Puedes pedir el acceso, rectificación, cancelación u oposición al uso de tus datos, así como revocar tu consentimiento, escribiendo a <a href="mailto:{CORREO}">{CORREO}</a>. Te responderemos en un plazo máximo de 20 días hábiles.</p>
 <h2>7. Alojamiento del sitio</h2>
@@ -485,7 +485,7 @@ TERMINOS = f"""
 <p>Si no estás satisfecha con una pieza disponible (no personalizada), puedes pedir un cambio o devolución dentro de los 7 días naturales siguientes a recibirla. La bolsa debe regresar sin usar, con sus etiquetas originales y en el mismo empaque protector. Los gastos de envío de regreso al taller corren por tu cuenta. Si se cumplen las condiciones, procesamos el reembolso o el cambio en un plazo de 10 días hábiles.</p>
 <p>Los diseños personalizados o hechos a medida no tienen cambio ni devolución, salvo que presenten un defecto de fabricación comprobable. Al ser piezas hechas a mano, las ligeras variaciones de color o de patrón son parte de su carácter y no se consideran defecto. Si tu pedido llega dañado o incompleto, escríbenos de inmediato con fotos del daño y le daremos prioridad.</p>
 <h2>6. Cuidado de las piezas</h2>
-<p>Guarda tu bolsa en un lugar seco, lejos del sol directo y la humedad, de preferencia en una bolsa de tela. No la laves en lavadora ni la mojes: límpiala con un paño suave y seco, o llévala a una tintorería de confianza. Cuida que los flecos, cuentas y bordados no se atoren, y evita cargarla con más peso del necesario.</p>
+<p>Cada pieza está hecha a mano con telas delicadas, bordados y detalles que merecen cariño. Guárdala en un lugar seco, lejos del sol directo y la humedad, de preferencia dentro de una bolsa de tela y rellena con papel para que conserve su forma. No la laves ni la mojes: límpiala con un paño suave y seco, sin tallar, y para manchas acude a una tintorería de confianza. Cuida que los flecos, cuentas y bordados no se atoren ni se jalen, mantén las cadenas lejos de perfumes y cremas, y evita cargarla con más peso del necesario. Si algún detalle se suelta, escríbenos y lo revisamos.</p>
 <h2>7. Propiedad intelectual</h2>
 <p>Los diseños, fotografías, textos y la marca {MARCA} pertenecen a su titular. No se permite su copia o uso comercial sin autorización.</p>
 <h2>8. Contacto</h2>
